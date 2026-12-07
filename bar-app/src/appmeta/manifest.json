@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "io.github.kitiyeung.reef",
+  "name": "Reef",
+  "version": "0.1.0",
+  "api_version": "27.14.0",
+  "description": "Your OpenClaw Workboard on the Bar: watch agents work, approve cards with Start, dispatch with a long press.",
+  "author": "Kit"
+}

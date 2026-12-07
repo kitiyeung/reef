@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "version": 2,
+  "fields": {
+    "address": {
+      "type": "string",
+      "label": "Listener address",
+      "description": "The Reef plugin's listener, like http://192.168.1.20:18791. Empty: demo.",
+      "default": "",
+      "max_length": 200
+    },
+    "token": {
+      "type": "string",
+      "label": "Token",
+      "description": "The plugin's token. Ask your agent for clawboard_status to get both.",
+      "default": "",
+      "max_length": 128,
+      "sensitive": true
+    },
+    "screens": {
+      "type": "enum",
+      "label": "Who can see the screens",
+      "description": "A public screen shows counts, agent names and ages, never a card's title or notes.",
+      "default": "back_private",
+      "options": [
+        { "value": "back_private", "label": "Front public, back private" },
+        { "value": "both_public", "label": "Both public: no titles or notes" }
+      ]
+    },
+    "sound": {
+      "type": "enum",
+      "label": "Sounds",
+      "description": "A chime when a card is ready for review, and short sounds for your presses.",
+      "default": "review",
+      "options": [
+        { "value": "all", "label": "Also when agents finish" },
+        { "value": "review", "label": "Review and presses" },
+        { "value": "off", "label": "Off" }
+      ]
+    },
+    "demo": {
+      "type": "boolean",
+      "label": "Demo mode",
+      "description": "Show a sample board that evolves, instead of yours.",
+      "default": false
+    }
+  }
+}
