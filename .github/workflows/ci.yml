@@ -1,0 +1,55 @@
+name: CI (Reef)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bar-app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bar-app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: bar-app/.nvmrc
+          cache: npm
+          cache-dependency-path: bar-app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  openclaw-plugin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: openclaw-plugin
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: openclaw-plugin/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - name: Test with coverage (fails under 90% lines, 85% branches)
+        run: npm run test:coverage
+      - run: npm run build
+      - name: Pack the plugin (installable with openclaw plugins install ./<file>.tgz)
+        run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clawboard-openclaw-plugin
+          path: openclaw-plugin/clawboard-openclaw-plugin-*.tgz
+          if-no-files-found: error
+      - name: The mock speaks the same contract
+        run: node --check ../tools/mock-clawboard.mjs

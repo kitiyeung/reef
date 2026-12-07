@@ -1,0 +1,66 @@
+{
+  "id": "clawboard",
+  "name": "Reef",
+  "description": "Your OpenClaw Workboard on the BUSY Bar: watch workers, approve cards with Start, dispatch with a long press.",
+  "categories": ["productivity"],
+  "contracts": {
+    "tools": ["clawboard_status"]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "board": { "type": "string", "default": "default" },
+      "gateway": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string", "default": "" },
+          "token": { "type": "string", "default": "" }
+        }
+      },
+      "listen": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "host": { "type": "string", "default": "0.0.0.0" },
+          "port": { "type": "integer", "minimum": 0, "maximum": 65535, "default": 18791 },
+          "token": { "type": "string", "default": "" }
+        }
+      },
+      "maxStarts": { "type": "integer", "minimum": 1, "maximum": 10, "default": 3 },
+      "fullHostWorkers": { "type": "boolean", "default": false },
+      "pollSeconds": { "type": "integer", "minimum": 3, "maximum": 300, "default": 10 },
+      "doneHours": { "type": "integer", "minimum": 1, "maximum": 168, "default": 24 },
+      "reasons": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "to"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1, "maxLength": 24 },
+            "to": { "type": "string", "enum": ["ready", "todo", "backlog", "blocked"] }
+          }
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "board": { "label": "Workboard board", "placeholder": "default", "help": "Which Cards board the Bar shows." },
+    "gateway.url": { "label": "Gateway URL", "help": "Empty: the gateway this plugin runs in, found like the openclaw CLI finds it." },
+    "gateway.token": { "label": "Gateway token", "sensitive": true, "help": "Empty: the gateway's own configured auth." },
+    "listen.host": { "label": "Listener host", "placeholder": "0.0.0.0", "help": "0.0.0.0 listens on every interface. Recommended: this machine's LAN or VPN address that the Bar uses (clawboard_status lists them). Plain HTTP, so keep it on a network you trust." },
+    "listen.port": { "label": "Listener port", "placeholder": "18791" },
+    "listen.token": { "label": "Listener token", "sensitive": true, "help": "Empty: one is generated and kept in the plugin's state folder (clawboard_status names the file). If set, at least 16 characters, or the listener does not start." },
+    "maxStarts": { "label": "Workers per dispatch from the Bar" },
+    "fullHostWorkers": { "label": "Start unsandboxed workers", "help": "Ask the gateway for operator.admin on Run now and dispatch, like openclaw workboard dispatch --admin. Workers then get full-host workspace access. Off: only sandboxed agents start." },
+    "pollSeconds": { "label": "Bar refresh (seconds)" },
+    "doneHours": { "label": "Keep done cards on the Bar (hours)" },
+    "reasons": { "label": "Send-back reasons", "help": "Label and where the card goes: ready, todo, backlog or blocked." }
+  }
+}
