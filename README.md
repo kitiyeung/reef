@@ -64,8 +64,12 @@ and a Bar that can reach the machine the gateway runs on. Where they run is up t
 relay. Nothing here assumes a host or a network.
 
 1. Turn on Workboard: `openclaw plugins enable workboard`.
-2. Install the plugin, either from the packed file
-   (`openclaw plugins install ./clawboard-openclaw-plugin-0.1.0.tgz --accept-capabilities --force`) or from a clone of
+2. Install the plugin from ClawHub, one line:
+   ```sh
+   openclaw plugins install clawhub:@kitiyeung/openclaw-reef
+   ```
+   Or from the packed file
+   (`openclaw plugins install ./kitiyeung-openclaw-reef-0.1.0.tgz --accept-capabilities --force`), or from a clone of
    this repository:
    ```sh
    cd openclaw-plugin && npm ci --ignore-scripts && npm run build

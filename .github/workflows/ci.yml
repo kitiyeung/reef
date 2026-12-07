@@ -48,8 +48,13 @@ jobs:
         run: npm pack
       - uses: actions/upload-artifact@v4
         with:
-          name: clawboard-openclaw-plugin
-          path: openclaw-plugin/clawboard-openclaw-plugin-*.tgz
+          name: reef-openclaw-plugin
+          path: openclaw-plugin/kitiyeung-openclaw-reef-*.tgz
           if-no-files-found: error
+      # ClawHub's own checks, offline and without a login. Nothing is published.
+      - name: ClawHub package checks (Plugin Inspector, publish dry run)
+        run: |
+          npx --yes clawhub@0.27.0 package validate . --out "$RUNNER_TEMP/clawhub-reports" --openclaw-version 2026.11.4
+          npx --yes clawhub@0.27.0 package publish . --family code-plugin --dry-run
       - name: The mock speaks the same contract
         run: node --check ../tools/mock-clawboard.mjs

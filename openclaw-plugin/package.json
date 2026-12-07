@@ -1,12 +1,29 @@
 {
-  "name": "clawboard-openclaw-plugin",
+  "name": "@kitiyeung/openclaw-reef",
   "version": "0.1.0",
-  "private": true,
   "description": "OpenClaw plugin for Reef: your Workboard on the BUSY Bar.",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "busy-bar",
+    "workboard",
+    "agents",
+    "reef"
+  ],
+  "homepage": "https://github.com/kitiyeung/reef/tree/main#readme",
+  "bugs": {
+    "url": "https://github.com/kitiyeung/reef/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitiyeung/reef.git",
+    "directory": "openclaw-plugin"
+  },
+  "author": "kitiyeung (https://github.com/kitiyeung)",
   "type": "module",
   "license": "MIT",
   "files": [
-    "dist",
+    "dist/**/*.js",
     "openclaw.plugin.json"
   ],
   "scripts": {
@@ -39,6 +56,9 @@
     "build": {
       "openclawVersion": "2026.11.4",
       "pluginSdkVersion": "2026.11.4"
+    },
+    "install": {
+      "clawhubSpec": "@kitiyeung/openclaw-reef"
     }
   }
 }
