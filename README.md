@@ -164,6 +164,10 @@ node tools/mock-clawboard.mjs 18802 mock-token-0123456789
   runs that end without completing.
 - Tested on the BUSY emulator (firmware 1.5.1 and 1.3.1); not yet on a physical Bar.
 
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Not affiliated with OpenClaw.
